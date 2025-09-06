@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ALX Listing App
 
-## Getting Started
+**ALX Listing App** — a small listing / Airbnb-style demo used to learn/build Next.js + Tailwind + TypeScript components.
 
-First, run the development server:
+## Project Goal
+Create a clean, componentized listing page that displays property cards, supports common UI elements (buttons, cards), and demonstrates storing and loading static assets (images, SVGs) from the public/assets directory.
 
-```bash
+## Project structure (key directories)
+- components/ — React components used across the app.
+  - components/common/Card.tsx — reusable Card component to show property info.
+  - components/common/Button.tsx — reusable Button component for actions.
+- interfaces/ — TypeScript interfaces and props definitions.
+- constants/ — reusable constants (API URLs, UI text, defaults).
+- public/assets/ — static assets (images, svgs, icons). Files placed here are served statically from the root (e.g. /assets/images/placeholder-property.svg).
+- pages/ or pp/ — Next.js pages or app router (depending on which router you're using).
+- styles/ — global CSS and Tailwind input/output files.
+
+## Assets organization (recommended)
+\\\
+public/assets/
+ ? images/        # large photos, placeholders (e.g. placeholder-property.svg)
+ ? icons/         # logos, brand icons (e.g. logo.svg)
+ ? svgs/          # small UI SVGs (e.g. pin.svg)
+\\\
+
+## How to run locally
+1. Install dependencies:
+\\\ash
+npm install
+\\\
+2. Run the dev server:
+\\\ash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+\\\
+3. Open http://localhost:3000 in your browser.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Using assets in components
+- Files in public/ are available at the root path. Example:
+\\\	sx
+<img src='/assets/images/placeholder-property.svg' alt='Property placeholder' />
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+// or with Next.js <Image>
+import Image from 'next/image';
+<Image src='/assets/images/placeholder-property.svg' alt='Property placeholder' width={800} height={533} />
+\\\
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Git
+After creating/updating files, commit them:
+\\\ash
+git add .
+git commit -m \"Add public assets and project README\"
+git push
+\\\
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Notes
+- Replace placeholder images with real property images when available.
+- Optimize large images before committing.

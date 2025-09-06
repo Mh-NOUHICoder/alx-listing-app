@@ -1,0 +1,13 @@
+// Placeholder interfaces for future use
+
+export interface CardProps {
+  title: string;
+  description?: string;
+  imageUrl?: string;
+}
+
+export interface ButtonProps {
+  label: string;
+  onClick?: () => void;
+  className?: string;
+}
