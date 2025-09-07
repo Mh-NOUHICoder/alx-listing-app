@@ -1,17 +1,33 @@
-import React from 'react';
+﻿import React from 'react';
+import type { CardProps } from '../../interfaces';
+import { Button } from './Button';
+import { DEFAULT_CARD_IMAGE, UI_TEXT } from '../../constants';
 
-export interface CardProps {
-  title: string;
-  description?: string;
-  imageUrl?: string;
-}
+export const Card: React.FC<CardProps> = ({ id, title, description, imageUrl }) => {
+  const imgSrc = imageUrl || DEFAULT_CARD_IMAGE;
+  const idStr = id !== undefined && id !== null ? String(id) : undefined;
 
-export const Card: React.FC<CardProps> = ({ title, description, imageUrl }) => {
+  const handleBook = () => {
+    // placeholder action — replace with real navigation / modal
+    alert(`Booking clicked for: ${title}${idStr ? ' (id: ' + idStr + ')' : ''}`);
+  };
+
   return (
-    <div className='border rounded-lg p-4 shadow hover:shadow-lg transition'>
-      {imageUrl && <img src={imageUrl} alt={title} className='w-full h-48 object-cover rounded-md mb-4' />}
-      <h2 className='text-xl font-bold'>{title}</h2>
-      {description && <p className='text-gray-600 mt-2'>{description}</p>}
-    </div>
+    <article
+      className='border rounded-lg p-4 shadow-sm hover:shadow-lg transition max-w-sm'
+      data-id={idStr}
+    >
+      <img src={imgSrc} alt={title} className='w-full h-44 object-cover rounded-md mb-3' />
+      <h3 className='text-lg font-semibold'>{title}</h3>
+      {description && <p className='text-gray-600 mt-1 mb-3'>{description}</p>}
+      <div className='flex gap-3'>
+        <Button label={UI_TEXT.bookNow} onClick={handleBook} />
+        <Button
+          label={UI_TEXT.details}
+          onClick={() => alert('Show details (replace with real route)')}
+          className='bg-gray-200 text-black hover:bg-gray-300'
+        />
+      </div>
+    </article>
   );
 };
